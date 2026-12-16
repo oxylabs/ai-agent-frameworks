@@ -1,5 +1,3 @@
-# AI-agent-frameworks
-
 [![AI Agent Frameworks: CrewAI vs LangGraph vs Claude Agent SDK](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/banners/156-AI-agent-frameworks.png)](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=ai-agent-frameworks&utm_campaign=banner&groupid=877)
 
 <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=ai-agent-frameworks&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/🚀_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -23,9 +21,12 @@ Same LLM, same generation parameters, byte-identical `schema.py`, same frozen UR
 - [Reproducibility](#reproducibility)
 - [Observability](#observability)
 - [AI Agent Frameworks vs. Prompting an LLM or Using an AI Scraper](#ai-agent-frameworks-vs-prompting-an-llm-or-using-an-ai-scraper)
-- [Practical Use Cases](#practical-use-cases)
+- [Practical use cases](#practical-use-cases)
 - [Related Oxylabs Tooling](#related-oxylabs-tooling)
-- [Learn More](#learn-more)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 ## What Are AI Agent Frameworks?
 
@@ -207,12 +208,16 @@ AI-powered search and scraping can mean a few different things in practice. This
 
 In short: this repo is a comparison of the orchestration layer, not the underlying model — every framework calls the same LLM, the same MCP tool, and returns through the same schema.
 
-## Practical Use Cases
+## Practical use cases
 
-1. **Picking an AI agent framework for a search-and-scrape pipeline** — teams evaluating CrewAI, LangGraph, or the Claude Agent SDK for a similar tool-using task can see how each one wires up the same MCP tool, output schema, and approval step before committing to one for production.
-2. **Learning the AI agent framework workflow end to end** — because the full comparison runs for roughly $0.25 of API usage per framework, it works as a teaching example for tool calling, structured output, and human-in-the-loop design across three different LLM frameworks.
-3. **Choosing an observability stack for AI agents** — the three frameworks each plug into a different tracing tool (CrewAI AMP, LangSmith, OpenTelemetry), so this repo doubles as a side-by-side look at what agent observability looks like in each one.
-4. **Benchmarking framework overhead on an identical task** — with the model, schema, and URLs pinned, the only things left to vary are framework code, run logs, and token usage, which is useful for comparing AI agent frameworks on cost or complexity rather than raw model quality.
+| Use case | What it shows |
+| --- | --- |
+| Choosing a framework | The same search-and-scrape agent wired up three ways, to compare directly |
+| Learning the workflow | Tool calling, structured output and human-in-the-loop, end to end |
+| Comparing observability | CrewAI AMP, LangSmith and OpenTelemetry tracing on identical runs |
+| Benchmarking overhead | Framework code, run logs and token usage with the model held constant |
+| Wiring an MCP tool | One MCP server consumed by three different agent runtimes |
+| Enforcing an output schema | A byte-identical `schema.py` producing the same structured digest |
 
 ## Related Oxylabs Tooling
 
@@ -223,7 +228,37 @@ If you're building agents or LLM-based integrations outside this exact three-fra
 - **[Langchain Oxylabs](https://github.com/oxylabs/langchain-oxylabs)** — a LangChain integration package for teams building LangChain agents or RAG pipelines outside LangGraph specifically, giving agents a Google-search tool and a document loader backed by the Oxylabs Web Scraper API.
 - **[LLM Fine-Tuning](https://github.com/oxylabs/LLM-Fine-Tuning)** — a companion resource for going further than orchestration: it fine-tunes `Qwen3-1.7B-Base` on ~10,000 scraped Amazon listings, for when the task calls for a model trained on your own data instead of an LLM wired up through an AI agent framework.
 
-## Learn More
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=ai-agent-frameworks&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### Which AI agent framework should I choose?
+
+It depends on the shape of the job. CrewAI suits role-based teams of agents, LangGraph suits explicit state machines you want to inspect and resume, and the Claude Agent SDK suits a single capable agent with tools. The runnable comparison here is the point — read the three implementations side by side.
+
+### What does this comparison actually hold constant?
+
+The LLM, the generation parameters, the output schema, the MCP tool and the frozen URLs. The framework is the only variable, which is what makes the run logs comparable.
+
+### How much does it cost to run?
+
+Roughly $0.25 of API usage per framework for the full comparison, which is what makes it practical as a teaching example rather than only a benchmark.
+
+### Do I need an Oxylabs account to run it?
+
+Yes for the scraping step — all three agents reach the web through the Oxylabs MCP server. Credentials come from the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=ai-agent-frameworks&groupid=877).
+
+### Is an agent framework necessary at all?
+
+Often not. The [comparison section](#ai-agent-frameworks-vs-prompting-an-llm-or-using-an-ai-scraper) above weighs frameworks against plain prompting and against an AI scraper — for a fixed extraction, the simpler option usually wins.
+
+## Learn more
 
 - [CrewAI documentation](https://docs.crewai.com/) — reference for the crew, task, and tool concepts used in `CrewAI_agent/`.
 - [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview) — reference for the graph and state concepts used in `LangGraph_agent/`.
@@ -232,6 +267,6 @@ If you're building agents or LLM-based integrations outside this exact three-fra
 - [CrewAI AMP tracing documentation](https://docs.crewai.com/v1.15.17/en/observability/tracing) — for CrewAI's hosted tracing.
 - [Claude Agent SDK observability documentation](https://code.claude.com/docs/en/agent-sdk/observability) — for the OpenTelemetry setup used by the `Claude_Agent_SDK_agent/`.
 
-## Contact Us
+## Contacts
 
-If you have questions or need support, reach out at <support@oxylabs.io>, or via live chat in the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=ai-agent-frameworks&groupid=877). For enterprise inquiries, contact your dedicated account manager.
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=ai-agent-frameworks&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
